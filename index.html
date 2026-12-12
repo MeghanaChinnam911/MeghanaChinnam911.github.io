@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of a Computer Science Engineering student passionate about Python, AI, and building useful technology.">
+  <title>Meghana | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #f7f7fb; --surface: #ffffff; --surface-2: #f0eff8;
+      --text: #17152b; --muted: #6f6b83; --accent: #7157e8;
+      --accent-2: #a18cf8; --line: #e6e3ef; --shadow: 0 18px 55px rgba(40,30,90,.09);
+    }
+    [data-theme="dark"] {
+      --bg: #11101b; --surface: #1b1928; --surface-2: #242137;
+      --text: #f5f2ff; --muted: #b2acc8; --accent: #a895ff;
+      --accent-2: #7761db; --line: #343047; --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.6; transition: background .25s, color .25s; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1100px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); background: color-mix(in srgb, var(--bg) 84%, transparent); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 850; letter-spacing: -.06em; font-size: 1.25rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--accent); }
+    .icon-btn, .menu-btn { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 9px 12px; cursor: pointer; }
+    .menu-btn { display: none; }
+    section { padding: 88px 0; scroll-margin-top: 75px; }
+    .hero { min-height: 660px; display: grid; align-items: center; padding: 85px 0 75px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 55px; align-items: center; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    h1 { font-size: clamp(3rem, 7vw, 5.6rem); letter-spacing: -.075em; line-height: .99; margin: 18px 0; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .lead { color: var(--muted); font-size: 1.12rem; max-width: 620px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--line); padding: 12px 18px; border-radius: 13px; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .primary { color: white; background: var(--accent); border-color: var(--accent); }
+    [data-theme="dark"] .primary { color: #171329; }
+    .profile-card { background: linear-gradient(145deg, var(--surface), var(--surface-2)); border: 1px solid var(--line); border-radius: 28px; padding: 30px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .profile-card:before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: var(--accent-2); opacity: .15; right: -70px; top: -70px; }
+    .avatar { width: 112px; height: 112px; border-radius: 30px; display: grid; place-items: center; color: white; font-size: 2.6rem; font-weight: 850; background: linear-gradient(135deg, #7157e8, #c18df3); margin-bottom: 24px; }
+    .profile-card h2 { margin: 0 0 5px; font-size: 1.45rem; }
+    .profile-card p { color: var(--muted); margin: 0; }
+    .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); padding: 14px; border-radius: 15px; }
+    .stat strong { display: block; font-size: 1.3rem; color: var(--accent); }
+    .stat small { color: var(--muted); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 32px; }
+    h2.section-title { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; line-height: 1.1; margin: 8px 0 0; }
+    .section-intro { color: var(--muted); max-width: 480px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
+    .panel p { color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .chip { background: var(--surface-2); border: 1px solid var(--line); padding: 7px 11px; border-radius: 999px; font-size: .85rem; color: var(--muted); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .skill-card .symbol { font-size: 1.5rem; }
+    .skill-card h3 { margin: 9px 0 4px; }
+    .skill-card p { color: var(--muted); font-size: .92rem; margin: 0; }
+    .filters { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 22px; }
+    .filter { border: 1px solid var(--line); color: var(--muted); background: var(--surface); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+    .filter.active { color: white; background: var(--accent); border-color: var(--accent); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { background: var(--surface); border: 1px solid var(--line); border-radius: 21px; padding: 24px; transition: transform .2s, box-shadow .2s; }
+    .project:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .project-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--surface-2); font-size: 1.35rem; }
+    .project h3 { margin: 18px 0 7px; font-size: 1.2rem; }
+    .project p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .project .chips { margin-top: 17px; }
+    .project-more { margin-top: 18px; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 800; cursor: pointer; }
+    .timeline { border-left: 2px solid var(--line); margin-left: 8px; padding-left: 25px; display: grid; gap: 22px; }
+    .timeline-item { position: relative; }
+    .timeline-item:before { content: ""; position: absolute; width: 12px; height: 12px; background: var(--accent); border: 4px solid var(--bg); border-radius: 50%; left: -34px; top: 5px; }
+    .timeline-item h3 { margin: 0 0 4px; }
+    .timeline-item p { margin: 0; color: var(--muted); }
+    .contact-box { background: linear-gradient(135deg, var(--surface), var(--surface-2)); border: 1px solid var(--line); border-radius: 28px; padding: clamp(25px, 5vw, 50px); display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .contact-box p { color: var(--muted); max-width: 560px; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(10,8,20,.65); padding: 20px; align-items: center; justify-content: center; }
+    .modal-backdrop.show { display: flex; }
+    .modal { width: min(540px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px; box-shadow: var(--shadow); }
+    .modal-head { display: flex; justify-content: space-between; gap: 15px; align-items: start; }
+    .modal h3 { margin: 0; font-size: 1.4rem; }
+    .modal p { color: var(--muted); }
+    .close { border: 0; background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 7px 10px; cursor: pointer; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s, transform .65s; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 760px) {
+      .navlinks { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 5%; background: var(--surface); border-bottom: 1px solid var(--line); flex-direction: column; align-items: start; }
+      .navlinks.open { display: flex; }
+      .menu-btn { display: inline-block; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .profile-card { max-width: 470px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .section-head, .contact-box { align-items: start; flex-direction: column; }
+      section { padding: 68px 0; }
+    }
+    @media (max-width: 430px) { .skills-grid { grid-template-columns: 1fr; } h1 { font-size: 3.25rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">meghana<span>.</span></a>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+      </nav>
+      <div style="display:flex;gap:8px">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme">☾</button>
+        <button class="menu-btn" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Computer Science Engineering · 2028</div>
+          <h1>Curious mind.<br><em>Builder's</em> mindset.</h1>
+          <p class="lead">Hi, I'm Meghana — a CSE student at Vignan University who enjoys solving problems, exploring AI, and turning ideas into useful projects. I'm growing as a developer, one project and one problem at a time.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">Explore my work <span>↗</span></a>
+            <a class="btn" href="#contact">Let's connect</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar">M.</div>
+          <h2>Meghana</h2>
+          <p>Developer in progress · AI enthusiast · Problem solver</p>
+          <div class="mini-stats">
+            <div class="stat"><strong>2028</strong><small>Graduating batch</small></div>
+            <div class="stat"><strong>1st</strong><small>Agent AI hackathon prize</small></div>
+            <div class="stat"><strong>Python</strong><small>Primary coding language</small></div>
+            <div class="stat"><strong>CSE</strong><small>Vignan University</small></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">A little about me</div><h2 class="section-title">Learning by building.</h2></div>
+          <p class="section-intro">I like combining technology, creativity, and teamwork to solve real-world problems.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel reveal">
+            <h3>Who I am</h3>
+            <p>I'm pursuing a B.Tech in Computer Science and Engineering at Vignan University. My interests include Python development, data science, machine learning, generative AI, and intelligent agents.</p>
+            <p>I enjoy collaborating with teammates, presenting ideas, and taking responsibility in group projects. I'm currently strengthening my DSA foundations and building practical development skills.</p>
+          </div>
+          <div class="panel reveal">
+            <h3>What drives me</h3>
+            <p>I'm motivated by continuous improvement: understanding the fundamentals, experimenting with new tools, and creating technology that can make a meaningful difference.</p>
+            <div class="chips"><span class="chip">Problem solving</span><span class="chip">Team leadership</span><span class="chip">Public speaking</span><span class="chip">Curiosity</span><span class="chip">Consistency</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">My toolkit</div><h2 class="section-title">Skills I'm growing.</h2></div><p class="section-intro">A snapshot of the technologies and areas I've explored through coursework, training, and projects.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><div class="symbol">🐍</div><h3>Python</h3><p>Primary language for coding practice, data work, and ML experiments.</p></article>
+          <article class="skill-card reveal"><div class="symbol">🧠</div><h3>AI & Machine Learning</h3><p>Exploring ML workflows, computer vision, generative AI, and AI agents.</p></article>
+          <article class="skill-card reveal"><div class="symbol">🌐</div><h3>Web Development</h3><p>React, Vite, JavaScript, HTML, CSS, and backend integration.</p></article>
+          <article class="skill-card reveal"><div class="symbol">🗄️</div><h3>Backend & Data</h3><p>Working with Node.js, Express, MongoDB, Excel data, and APIs.</p></article>
+          <article class="skill-card reveal"><div class="symbol">📊</div><h3>Data Science</h3><p>Learning data fundamentals, analytics, and Python-based data handling.</p></article>
+          <article class="skill-card reveal"><div class="symbol">🧩</div><h3>DSA & Problem Solving</h3><p>Building a stronger foundation in algorithms and coding challenges.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Selected work</div><h2 class="section-title">Projects & experiments.</h2></div><p class="section-intro">A selection of projects I've contributed to or explored. Open a card to read its focus.</p></div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter active" data-filter="all">All</button><button class="filter" data-filter="ai">AI / ML</button><button class="filter" data-filter="web">Web</button><button class="filter" data-filter="data">Data</button>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project reveal" data-category="ai" data-title="KalaSaathi" data-details="An AI-driven smart cataloguing and market-linkage concept for marginalized artisans. The project explores how digital catalogues and intelligent support can help artisans showcase their work and reach wider markets. Tech explored: React, Vite, Tailwind CSS, Express, FastAPI, Python, and MongoDB.">
+            <div class="project-top"><div class="project-icon">🎨</div><span class="chip">AI · Social impact</span></div>
+            <h3>KalaSaathi</h3><p>AI-driven smart cataloguing and market linkage platform for artisans.</p>
+            <div class="chips"><span class="chip">React</span><span class="chip">Python</span><span class="chip">MongoDB</span></div>
+            <button class="project-more">View project details ↗</button>
+          </article>
+          <article class="project reveal" data-category="ai" data-title="AI-Enabled Urban Flood Digital Twin" data-details="A research-oriented concept for urban flood prediction and risk mapping. The work explores an AI-enabled digital twin approach, including the use of an AI agent and surrogate modelling to support faster analysis. This project is being developed as a team effort.">
+            <div class="project-top"><div class="project-icon">🌧️</div><span class="chip">AI · Research</span></div>
+            <h3>AI-Enabled Urban Flood Digital Twin</h3><p>Exploring flood prediction and risk mapping through digital-twin concepts.</p>
+            <div class="chips"><span class="chip">AI agents</span><span class="chip">Surrogate models</span><span class="chip">Prediction</span></div>
+            <button class="project-more">View project details ↗</button>
+          </article>
+          <article class="project reveal" data-category="ai" data-title="Accident Detection & Alerting" data-details="A team project focused on detecting road accidents and supporting alerting workflows. Candidate approaches discussed include computer-vision models and traditional machine-learning methods; the final implemented model set should be updated as development progresses.">
+            <div class="project-top"><div class="project-icon">🚘</div><span class="chip">Computer vision</span></div>
+            <h3>Accident Detection & Alerting</h3><p>A team project exploring accident detection and alert workflows.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Computer vision</span><span class="chip">ML</span></div>
+            <button class="project-more">View project details ↗</button>
+          </article>
+          <article class="project reveal" data-category="web" data-title="RecipeBox" data-details="A MERN-stack recipe management application built as part of web-development training. The project focuses on CRUD operations and a React frontend connected to an Express/Node backend and MongoDB.">
+            <div class="project-top"><div class="project-icon">🍲</div><span class="chip">Full-stack web</span></div>
+            <h3>RecipeBox</h3><p>A MERN-stack recipe management app built during web-development training.</p>
+            <div class="chips"><span class="chip">MongoDB</span><span class="chip">Express</span><span class="chip">React</span><span class="chip">Node.js</span></div>
+            <button class="project-more">View project details ↗</button>
+          </article>
+          <article class="project reveal" data-category="data" data-title="Data & ML Practice" data-details="Hands-on learning through data fundamentals, Python for Data Science, and machine-learning coursework and experiments. This section can be expanded with notebooks, datasets, and GitHub links as they become portfolio-ready.">
+            <div class="project-top"><div class="project-icon">📈</div><span class="chip">Learning portfolio</span></div>
+            <h3>Data & ML Practice</h3><p>Experiments and coursework in data fundamentals, analytics, and ML.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Data science</span><span class="chip">ML</span></div>
+            <button class="project-more">View project details ↗</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Beyond the code</div><h2 class="section-title">My journey so far.</h2></div><p class="section-intro">Experiences that have shaped my confidence, technical curiosity, and ability to work with people.</p></div>
+        <div class="panel reveal">
+          <div class="timeline">
+            <div class="timeline-item"><h3>1st Prize — Agent AI Hackathon</h3><p>Won first prize with a teammate in an Agent AI hackathon.</p></div>
+            <div class="timeline-item"><h3>Best Coder Award</h3><p>Recognized as Best Coder in the second year, alongside coding-contest achievements.</p></div>
+            <div class="timeline-item"><h3>Coding Contest Achievements</h3><p>Earned first prize in a first-year coding contest; later achievements include VCode first place and CodeStorm fourth place.</p></div>
+            <div class="timeline-item"><h3>Vignan Coding Club</h3><p>Contributed as a member and served as a technical-events chief coordinator.</p></div>
+            <div class="timeline-item"><h3>Certifications & Learning</h3><p>Explored Data Fundamentals, Python for Data Science, and Python Developer learning tracks.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box reveal">
+          <div><div class="eyebrow">Have an idea or opportunity?</div><h2 class="section-title">Let's build something meaningful.</h2><p>I'm open to learning opportunities, hackathons, collaborative projects, and conversations around software development and AI.</p></div>
+          <a class="btn primary" href="mailto:your-email@example.com">Email me ↗</a>
+        </div>
+        <p style="color:var(--muted);font-size:.85rem;margin-top:15px">Before publishing: replace the email link and add your GitHub, LinkedIn, resume, and project repository URLs.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-row"><span>© <span id="year"></span> Meghana. Built with curiosity.</span><span>HTML · CSS · JavaScript</span><a href="#home">Back to top ↑</a></div></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal"><div class="modal-head"><h3 id="modalTitle"></h3><button class="close" id="modalClose" aria-label="Close dialog">✕</button></div><p id="modalText"></p><button class="btn primary" id="modalDone">Got it</button></div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') !== 'dark';
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      themeToggle.textContent = dark ? '☀' : '☾';
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navlinks = document.getElementById('navlinks');
+    menuToggle.addEventListener('click', () => navlinks.classList.toggle('open'));
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navlinks.classList.remove('open')));
+
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelector('.filter.active')?.classList.remove('active');
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        document.querySelectorAll('.project').forEach(card => {
+          card.style.display = filter === 'all' || card.dataset.category === filter ? '' : 'none';
+        });
+      });
+    });
+
+    const backdrop = document.getElementById('modalBackdrop');
+    const closeModal = () => backdrop.classList.remove('show');
+    document.querySelectorAll('.project-more').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.project');
+        document.getElementById('modalTitle').textContent = card.dataset.title;
+        document.getElementById('modalText').textContent = card.dataset.details;
+        backdrop.classList.add('show');
+      });
+    });
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalDone').addEventListener('click', closeModal);
+    backdrop.addEventListener('click', event => { if (event.target === backdrop) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
